@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
 
     private int _currentStep = 0;
 
+    private CountDownTimer _countDownTimer;
     private final Random _random = new Random();
     private ImageView _kenny;
     private TextView _timerView;
@@ -49,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         _timerView = findViewById(R.id.timerTextView);
         _scoreView = findViewById(R.id.scoreTextView);
 
-        CountDownTimer _countDownTimer = new CountDownTimer(_duration, _interval) {
+        _countDownTimer = new CountDownTimer(_duration, _interval) {
             @Override
             public void onFinish() {
 
@@ -74,6 +75,16 @@ public class MainActivity extends AppCompatActivity {
         if(_currentStep >= _steps) return;
         _score++;
         _scoreView.setText(String.format("Score : %d", _score));
+    }
+
+    @SuppressLint("DefaultLocale")
+    public void refresh(View view){
+        _score = 0;
+        _scoreView.setText(String.format("Score : %d", _score));
+        _currentStep = 0;
+        _timerView.setText(String.format("Timer : %d", _duration));
+        _countDownTimer.cancel();
+        _countDownTimer.start();
     }
 
 }
